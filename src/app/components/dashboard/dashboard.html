@@ -1,0 +1,12 @@
+<div class="welcome"><div><p class="muted">OVERVIEW</p><h2>Welcome back, Admin 👋</h2><p class="muted">Here is what's happening with your students.</p></div><a class="primary" routerLink="/students/new">＋ Add student</a></div>
+<div class="stats">
+  <article class="stat"><span class="stat-icon blue">♙</span><p>Total students</p><strong>{{ studentService.totalStudents() }}</strong><small>All registered students</small></article>
+  <article class="stat"><span class="stat-icon green">✓</span><p>Active students</p><strong>{{ studentService.activeStudents() }}</strong><small>Currently enrolled</small></article>
+  <article class="stat"><span class="stat-icon orange">Ⅱ</span><p>Inactive students</p><strong>{{ studentService.inactiveStudents() }}</strong><small>Not currently active</small></article>
+</div>
+<section class="panel"><div class="panel-head"><div><h3>Recently added students</h3><p class="muted">Latest student records</p></div><a routerLink="/students">View all →</a></div>
+<div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>DEPARTMENT</th><th>YEAR</th><th>STATUS</th></tr></thead><tbody>
+@for (student of studentService.students().slice(-5).reverse(); track student.id) {
+<tr><td><strong>{{ student.fullName }}</strong><small>{{ student.email }}</small></td><td>{{ student.department }}</td><td>Year {{ student.year }}</td><td><span class="status" [class.inactive]="student.status === 'Inactive'">{{ student.status }}</span></td></tr>
+} @empty { <tr><td colspan="4">No students found.</td></tr> }
+</tbody></table></div></section>

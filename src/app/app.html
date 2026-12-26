@@ -1,0 +1,13 @@
+<div class="layout">
+  <aside class="sidebar">
+    <a class="brand" routerLink="/"> <span class="brand-mark">S</span><span>Student<span class="brand-light">Hub</span></span></a>
+    <p class="nav-label">WORKSPACE</p>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">▦ <span>Dashboard</span></a>
+    <a routerLink="/students" routerLinkActive="active">♙ <span>Students</span></a>
+    <div class="sidebar-note"><strong>Student Management</strong><p>Manage student records in one place.</p></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">ACADEMIC ADMINISTRATION</span><h1>{{ title() }}</h1></div><div class="avatar">A</div></header>
+    <section class="content"><router-outlet /></section>
+  </main>
+</div>

@@ -1,0 +1,13 @@
+<div class="form-heading"><div><h2>{{ editing ? 'Edit student' : 'Add student' }}</h2><p>Enter the student's information below.</p></div><a routerLink="/students">← Back to students</a></div>
+<form [formGroup]="form" (ngSubmit)="save()" class="form-card">
+  <div class="fields">
+    <label>Full name<input formControlName="fullName" placeholder="Enter full name">@if (form.controls.fullName.touched && form.controls.fullName.invalid) { <small class="error">Enter at least 2 characters.</small> }</label>
+    <label>Email address<input type="email" formControlName="email" placeholder="student@example.com">@if (form.controls.email.touched && form.controls.email.invalid) { <small class="error">Enter a valid email.</small> }</label>
+    <label>Phone number<input formControlName="phone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number">@if (form.controls.phone.touched && form.controls.phone.invalid) { <small class="error">Enter exactly 10 digits.</small> }</label>
+    <label>Department<select formControlName="department"><option>CSE</option><option>ECE</option><option>IT</option><option>EEE</option><option>MECH</option><option>CIVIL</option></select></label>
+    <label>Year of study<select formControlName="year"><option [ngValue]="1">1st Year</option><option [ngValue]="2">2nd Year</option><option [ngValue]="3">3rd Year</option><option [ngValue]="4">4th Year</option></select></label>
+    <label>Enrollment date<input type="date" formControlName="enrollmentDate"></label>
+    <label>Status<select formControlName="status"><option value="Active">Active</option><option value="Inactive">Inactive</option></select></label>
+  </div>
+  <div class="form-actions"><a routerLink="/students">Cancel</a><button type="submit">{{ editing ? 'Save changes' : 'Add student' }}</button></div>
+</form>

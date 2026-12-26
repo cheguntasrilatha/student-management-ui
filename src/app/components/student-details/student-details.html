@@ -1,0 +1,5 @@
+@if (student(); as s) {
+<div class="detail-head"><div><h2>Student details</h2><p>Full profile and enrollment information.</p></div><div class="links"><a routerLink="/students">Back</a><a class="edit" [routerLink]="['/students', s.id, 'edit']">Edit student</a></div></div>
+<section class="profile"><div class="initials">{{ s.fullName.charAt(0).toUpperCase() }}</div><h3>{{ s.fullName }}</h3><p>{{ s.email }}</p><span class="status" [class.inactive]="s.status === 'Inactive'">{{ s.status }}</span>
+<div class="details-grid"><div><small>STUDENT ID</small><strong>#{{ s.id }}</strong></div><div><small>PHONE</small><strong>{{ s.phone }}</strong></div><div><small>DEPARTMENT</small><strong>{{ s.department }}</strong></div><div><small>YEAR</small><strong>{{ s.year }}</strong></div><div><small>ENROLLMENT DATE</small><strong>{{ s.enrollmentDate }}</strong></div></div></section>
+} @else { <section class="profile"><h3>Student not found</h3><a routerLink="/students">Return to student list</a></section> }

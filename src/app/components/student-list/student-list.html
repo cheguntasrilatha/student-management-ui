@@ -1,0 +1,7 @@
+<div class="heading"><div><h2>Students</h2><p>Manage your student records.</p></div><a class="primary" routerLink="/students/new">＋ Add student</a></div>
+<input class="search" #searchBox type="search" placeholder="Search by name, email or student ID..." (input)="updateSearch(searchBox.value)">
+<div class="panel"><div class="table-wrap"><table><thead><tr><th>ID</th><th>STUDENT</th><th>PHONE</th><th>DEPARTMENT</th><th>YEAR</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody>
+@for (student of filteredStudents(); track student.id) {
+<tr><td>#{{ student.id }}</td><td><strong>{{ student.fullName }}</strong><small>{{ student.email }}</small></td><td>{{ student.phone }}</td><td>{{ student.department }}</td><td>{{ student.year }}</td><td><span class="status" [class.inactive]="student.status === 'Inactive'">{{ student.status }}</span></td><td class="actions"><a [routerLink]="['/students', student.id]">View</a><a [routerLink]="['/students', student.id, 'edit']">Edit</a><button type="button" (click)="deleteStudent(student.id)">Delete</button></td></tr>
+} @empty { <tr><td colspan="7" class="empty">No matching students found.</td></tr> }
+</tbody></table></div></div>
